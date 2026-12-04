@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "161.0.8197.0.0"
+  version: "161.0.8199.0.0"
   chromedriver_version: ${{ (version | split("."))[0:4] | join(".") }}
   python_check_max: "3.14"
 
@@ -12,23 +12,23 @@ package:
 
 source:
   - url: https://github.com/danielkaiser/python-chromedriver-binary/archive/v${{ version }}.tar.gz
-    sha256: 5dcc6d25bb6cc79fd7c5182a09ad93aa533df8f93eedee9e92e99ad65f983e65
+    sha256: 0207e2c1ebe7831e316e2dd9e1c1fc3cf3c4b05aa35dd5a4e945995b3ee773e7
   - if: target_platform == "linux-64"
     then:
       url: https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${{ chromedriver_version }}/linux64/chromedriver-linux64.zip
-      sha256: cf094bb2bd14e50aa18bf449bd3a175616bbcf8fbc229c9f242fece64edd3e0f
+      sha256: db6403691abae585abe98e930013e12e42a73db566220841b21801fcb38d8517
   - if: target_platform == "osx-64"
     then:
       url: https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${{ chromedriver_version }}/mac-x64/chromedriver-mac-x64.zip
-      sha256: c6ee41b721a01f1032e96e377767a3bc21bb06c2d2d8353c2e90b5c10f1c5437
+      sha256: 5d7f734f2b1b73db84007e1a583d62087892eda985eb697a87d7f63f00b90d5c
   - if: target_platform == "osx-arm64"
     then:
       url: https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${{ chromedriver_version }}/mac-arm64/chromedriver-mac-arm64.zip
-      sha256: d13d2293cf5539b130af52077fef37819e3e22fbfca42786670d04139145b10e
+      sha256: 8b1cfd63e14053e28b48bc0d55ba4bce4de0f2d647f365b903110c13c56a7816
   - if: target_platform == "win-64"
     then:
       url: https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/${{ chromedriver_version }}/win32/chromedriver-win32.zip
-      sha256: 4c5324c1ed2191317cd3c6320097bfafc394a150589d4224c1069f7532ef6e77
+      sha256: 7e5895bcc7d1d1b4b59695e55917b000c54fc21ab84cbdb366ff890aac260800
 
 build:
   number: 0
